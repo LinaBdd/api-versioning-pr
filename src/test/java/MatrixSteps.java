@@ -14,9 +14,49 @@ import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 
 public class MatrixSteps {
+
     double det ;
     Matrix transposeMatrix ;
     Matrix mat;
+
+    Matrix inverseMatrix ;
+    Matrix cofactorMatrix ;
+
+	// Cofactor
+
+    @When("I compute cofactor of")
+    public void iComputeCofactorOf(DataTable table) throws NoSquareException {
+        double [][] data = new double[2][2];
+        List<Map<String, Double>> rows = table.asMaps(String.class, Double.class);
+        int i =0;
+        for (Map<String, Double> columns : rows){
+            int j =0;
+            data[i][j]= columns.get("col1");
+            data[i][j+1] = columns.get("col2");
+            i=i+1;
+        }
+        mat.setData(data);
+        cofactorMatrix = MatrixMathematics.cofactor(mat);
+    }
+
+    @Then("The result of cofactor is")
+    public void iFindAsCofactoreResult(DataTable table) {
+        double [][] data = new double[2][2];
+        List<Map<String, Double>> rows = table.asMaps(String.class, Double.class);
+        int i =0;
+        for (Map<String, Double> columns : rows){
+            int j =0;
+            data[i][j]= columns.get("col1");
+            data[i][j+1] = columns.get("col2");
+            i=i+1;
+        }
+        Matrix result = new Matrix() ;
+        result.setData(data);
+        assertEquals(result,cofactorMatrix);
+
+
+    }
+
 
     @Given("I have A Matrix")
     public void iHaveAMatrix() {
@@ -49,6 +89,7 @@ public class MatrixSteps {
     @When("I compute transpose of")
     public void iComputeTransposeOf(DataTable table) throws NoSquareException {
         double [][] data = new double[3][2];
+
         List<Map<String, Double>> rows = table.asMaps(String.class, Double.class);
         int i =0;
         for (Map<String, Double> columns : rows){
@@ -59,6 +100,21 @@ public class MatrixSteps {
         }
         mat.setData(data);
         transposeMatrix = MatrixMathematics.transpose(mat);
+    }
+
+    @When("I compute inverse of")
+    public void iComputeInverseOf(DataTable table) throws NoSquareException {
+        double [][] data = new double[2][2];
+        List<Map<String, Double>> rows = table.asMaps(String.class, Double.class);
+        int i =0;
+        for (Map<String, Double> columns : rows){
+            int j =0;
+            data[i][j]= columns.get("col1");
+            data[i][j+1] = columns.get("col2");
+            i=i+1;
+        }
+        mat.setData(data);
+        inverseMatrix = MatrixMathematics.inverse(mat);
     }
 
     @Then("The result of transpose is")
@@ -77,9 +133,23 @@ public class MatrixSteps {
         result.setData(data);
         assertEquals(result,transposeMatrix);
 
+    }
+
+    @Then("The result of inverse is")
+    public void iFindAsInverseResult(DataTable table) {
+        double [][] data = new double[2][2];
+            List<Map<String, Double>> rows = table.asMaps(String.class, Double.class);
+            int i =0;
+            for (Map<String, Double> columns : rows){
+                int j =0;
+                data[i][j]= columns.get("col1");
+                data[i][j+1] = columns.get("col2");
+            i=i+1;
+        }
+        Matrix result = new Matrix() ;
+        result.setData(data);
+        assertEquals(result,inverseMatrix);
 
     }
 
-   
 }
-
